@@ -1,0 +1,364 @@
+
+/* ================================
+   Victorian Zoology — Theme Styles
+   Drop-in replacement for style.css
+   ================================ */
+
+/* Fonts (kept here so you can see the whole theme in one file).
+   If you prefer, move these to <head> with <link> tags later. */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+:root {
+    /* Palette: parchment, brass, burgundy, ink */
+    --vz-parchment: #f4efe6;
+    --vz-parchment-ink: #ece5d9;
+    --vz-ink: #1a1a1a;
+    --vz-muted-ink: #4b453c;
+    --vz-brass: #c69c5e;
+    --vz-gold: #d6b676;
+    --vz-burgundy: #6d1f24;
+    --vz-olive: #6b7758;
+
+    /* Shadows & borders */
+    --vz-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    --vz-soft-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    --vz-inset-vignette: inset 0 0 180px rgba(0,0,0,0.22), inset 0 0 40px rgba(0,0,0,0.15);
+
+    /* Typography */
+    --font-head: 'Cinzel', serif;
+    --font-body: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+
+    /* Sizing */
+    --radius-sm: 10px;
+    --radius-md: 14px;
+    --radius-lg: 18px;
+}
+
+/* Reset basics that we still want */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+    font-family: var(--font-body);
+    color: var(--vz-ink);
+    background:
+            radial-gradient(1200px 800px at 20% 0%, rgba(214,182,118,0.08), transparent 70%),
+            radial-gradient(1000px 700px at 100% 100%, rgba(109,31,36,0.06), transparent 70%),
+            linear-gradient(0deg, var(--vz-parchment), var(--vz-parchment));
+    line-height: 1.5;
+}
+
+/* Utility */
+.hidden { display: none !important; }
+
+/* --------------------------------
+   Hero
+-----------------------------------*/
+.hero-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background-color: var(--vz-parchment-ink);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    position: relative;
+    box-shadow: var(--vz-inset-vignette);
+}
+
+.hero-page::before {
+    content: "";
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+            90deg,
+            rgba(0,0,0,0.02) 0px,
+            rgba(0,0,0,0.02) 1px,
+            transparent 1px,
+            transparent 3px
+    );
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    text-align: center;
+    color: var(--vz-ink);
+    padding: 28px 44px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(255,255,255,0.88));
+    border: 1px solid rgba(198,156,94,0.45);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--vz-soft-shadow);
+    backdrop-filter: blur(2px);
+}
+
+.hero-title {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 40px;
+    letter-spacing: 0.5px;
+    color: var(--vz-ink);
+    text-shadow: 0 1px 0 rgba(255,255,255,0.8);
+    margin-bottom: 12px;
+}
+
+.hero-subtitle {
+    font-size: 20px;
+    color: var(--vz-muted-ink);
+    margin-bottom: 26px;
+}
+
+.hero-button {
+    appearance: none;
+    background: linear-gradient(180deg, var(--vz-gold), var(--vz-brass));
+    color: #2d2212;
+    border: 1px solid rgba(109,31,36,0.35);
+    padding: 12px 22px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: .6px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 2px 0 rgba(109,31,36,0.45), 0 10px 18px rgba(0,0,0,0.15);
+    text-transform: none;
+    transition: transform .12s ease, box-shadow .2s ease, filter .2s ease;
+}
+.hero-button:hover { transform: translateY(-1px); filter: saturate(1.1); }
+.hero-button:active { transform: translateY(0); box-shadow: 0 2px 0 rgba(109,31,36,0.45); }
+
+/* --------------------------------
+   App Container
+-----------------------------------*/
+.main-app { padding: 40px 16px; }
+
+.app-container {
+    max-width: 980px;
+    margin: 0 auto;
+    background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(255,255,255,0.88));
+    border: 1px solid rgba(198,156,94,0.45);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--vz-shadow);
+    backdrop-filter: blur(2px);
+    padding: 26px;
+    animation: vzFadeIn .5s ease both;
+}
+
+@keyframes vzFadeIn { from { opacity:0; transform: translateY(6px);} to {opacity:1; transform:none;} }
+
+.app-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    position: relative;
+}
+
+.app-header::after {
+    content: "";
+    height: 1px; width: 100%;
+    background: linear-gradient(90deg, transparent, rgba(198,156,94,0.6), transparent);
+    position: absolute; bottom: 0; left: 0;
+}
+
+.app-title {
+    font-family: var(--font-head);
+    font-size: 34px;
+    color: var(--vz-ink);
+    letter-spacing: .4px;
+    margin-bottom: 6px;
+}
+
+.app-subtitle {
+    font-size: 17px;
+    color: var(--vz-muted-ink);
+}
+
+.app-nav {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    margin: 22px 0 28px;
+}
+
+.app-nav__button {
+    background: none;
+    border: 0;
+    cursor: pointer;
+    color: var(--vz-muted-ink);
+    font-family: var(--font-head);
+    letter-spacing: .4px;
+    padding: 10px 0;
+    font-size: 16px;
+    border-bottom: 3px solid transparent;
+    transition: color .2s ease, border-color .2s ease;
+}
+
+.app-nav__button:hover { color: var(--vz-ink); }
+.app-nav__button.active {
+    color: var(--vz-ink);
+    border-bottom-color: var(--vz-brass);
+}
+
+/* --------------------------------
+   Upload View
+-----------------------------------*/
+.upload-drop-zone {
+    border: 2px dashed rgba(198,156,94,0.7);
+    border-radius: var(--radius-md);
+    padding: 44px 20px;
+    text-align: center;
+    cursor: pointer;
+    background: linear-gradient(180deg, rgba(214,182,118,0.05), rgba(255,255,255,0.6));
+    transition: background-color .2s, transform .12s ease, box-shadow .2s ease;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
+}
+
+.upload-drop-zone.dragover {
+    background: linear-gradient(180deg, rgba(214,182,118,0.12), rgba(255,255,255,0.75));
+    transform: translateY(-1px);
+    box-shadow: var(--vz-soft-shadow);
+}
+
+.upload-icon {
+    font-size: 48px;
+    color: var(--vz-brass);
+    margin-bottom: 12px;
+}
+
+.upload-drop-zone p {
+    color: var(--vz-ink);
+    font-size: 18px;
+    margin-bottom: 6px;
+}
+.upload-hint { color: var(--vz-muted-ink) !important; font-size: 14px !important; }
+
+.upload-error {
+    color: var(--vz-burgundy) !important;
+    font-weight: 700;
+    margin-top: 12px;
+}
+
+.browse-btn {
+    width: 100%;
+    background: linear-gradient(180deg, #fff, #f6efe2);
+    color: var(--vz-ink);
+    border: 1px solid rgba(198,156,94,0.7);
+    padding: 12px 16px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 999px;
+    cursor: pointer;
+    margin-top: 18px;
+    transition: transform .12s ease, box-shadow .2s ease, filter .2s ease;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+}
+.browse-btn:hover { transform: translateY(-1px); filter: saturate(1.02); }
+
+.current-upload { margin-top: 26px; }
+.current-upload h2 {
+    font-family: var(--font-head);
+    font-size: 18px;
+    margin-bottom: 12px;
+    color: var(--vz-ink);
+}
+
+.url-container { display: flex; }
+
+#url-input {
+    flex: 1;
+    padding: 11px 12px;
+    border: 1px solid rgba(198,156,94,0.7);
+    border-right: 0;
+    border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+    font-size: 16px;
+    background: #fff;
+}
+
+#copy-btn {
+    background: linear-gradient(180deg, var(--vz-gold), var(--vz-brass));
+    color: #2d2212;
+    border: 1px solid rgba(109,31,36,0.35);
+    padding: 0 18px;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    cursor: pointer;
+    font-weight: 700;
+    letter-spacing: .4px;
+    transition: transform .12s ease, filter .2s ease;
+}
+#copy-btn:hover { transform: translateY(-1px); filter: saturate(1.05); }
+
+/* --------------------------------
+   Images View
+-----------------------------------*/
+.image-list { list-style: none; }
+
+.image-item {
+    display: grid;
+    grid-template-columns: 120px 2fr 1fr;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 14px;
+    margin: 10px 0;
+    background: linear-gradient(180deg, #ffffff, #fbf8f1);
+    border: 1px solid rgba(198,156,94,0.55);
+    border-radius: var(--radius-md);
+    box-shadow: 0 2px 0 rgba(198,156,94,0.6), 0 10px 18px rgba(0,0,0,0.06);
+    transition: transform .12s ease, box-shadow .2s ease;
+}
+.image-item:hover { transform: translateY(-2px); box-shadow: var(--vz-soft-shadow); }
+
+.image-item__name {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    font-weight: 600;
+    color: var(--vz-ink);
+}
+.image-item__name i { color: var(--vz-brass); font-size: 20px; }
+
+.image-item__url a {
+    color: var(--vz-olive);
+    text-decoration: none;
+    word-break: break-all;
+    border-bottom: 1px dotted rgba(107,119,88,0.6);
+    transition: color .2s ease, border-color .2s ease;
+
+    display: inline-block;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: bottom;
+}
+.image-item__url a:hover {
+    color: var(--vz-burgundy);
+    border-bottom-color: rgba(109,31,36,0.6);
+}
+
+.image-item__delete { text-align: right; }
+.delete-btn {
+    background: none;
+    border: 0;
+    cursor: pointer;
+    color: var(--vz-muted-ink);
+    font-size: 18px;
+    padding: 8px;
+    border-radius: 50%;
+    transition: background-color .2s ease, color .2s ease, transform .12s ease;
+}
+.delete-btn:hover {
+    color: #fff;
+    background-color: var(--vz-burgundy);
+    transform: translateY(-1px);
+}
+
+/* === Image scaling fix === */
+.image-item img,
+.poster {
+    max-width: 100%;
+    max-height: 200px;
+    height: auto;
+    border-radius: 6px;
+    object-fit: contain;
+    display: block;
+}
